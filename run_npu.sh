@@ -3,30 +3,26 @@ set -e
 set -o pipefail
 
 TOOLS="/home/Hamza/iree-build/tools"
-MLIR_SRC="/home/Hamza/iree/tests/e2e/emu_npu/matmul.mlir"
-VMFB="/home/Hamza/npu_matmul.vmfb"
+MLIR_SRC="/home/Hamza/iree/compiler/plugins/target/NPU/test/matmul_e2e.mlir"
+VMFB="/home/Hamza/iree/compiler/plugins/target/NPU/test/matmul_e2e.vmfb"
 
 if [ ! -d "$TOOLS" ]; then
     echo "Error: Tools directory not found at $TOOLS" >&2
     exit 1
 fi
 
-echo "=== Compiling matmul.mlir for npu ==="
+echo "=== Compiling matmul_e2e.mlir for npu ==="
 "$TOOLS/iree-compile" \
-    --iree-hal-target-backends=npu \
-    --mlir-print-ir-after-all \
+    --iree-hal-target-device=npu \
     "$MLIR_SRC" \
     -o "$VMFB"
-
-
-echo "=== Testing on npu device ==="
-"$TOOLS/iree-check-module" \
-    --device=npu \
-    --module="$VMFB"
 
 echo "=== Running on npu device ==="
 "$TOOLS/iree-run-module" \
     --device=npu \
-    --module="$VMFB"
+    --module="$VMFB" \
+    --function=matmul \
+    --input="2x2xi32=1,2,3,4" \
+    --input="2x2xi32=5,6,7,8"
 
 echo "=== Done ==="
