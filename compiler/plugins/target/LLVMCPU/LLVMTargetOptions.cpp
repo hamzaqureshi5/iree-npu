@@ -450,6 +450,18 @@ static void initializeLLVMTargets() {
 #define LLVM_INITIALIZE_TARGET_AVR()
 #define LLVM_INITIALIZE_TARGET_BPF()
 #define LLVM_INITIALIZE_TARGET_Hexagon()
+// EmuNPU has no ASM parser; initialize only the components we provide.
+#define LLVM_INITIALIZE_TARGET_EmuNPU()                                        \
+  LLVMInitializeEmuNPUTarget();                                                \
+  LLVMInitializeEmuNPUTargetMC();                                              \
+  LLVMInitializeEmuNPUTargetInfo();                                            \
+  LLVMInitializeEmuNPUAsmPrinter();
+// NPU has no ASM parser; initialize only the components we provide.
+#define LLVM_INITIALIZE_TARGET_NPU()                                           \
+  LLVMInitializeNPUTarget();                                                   \
+  LLVMInitializeNPUTargetMC();                                                 \
+  LLVMInitializeNPUTargetInfo();                                               \
+  LLVMInitializeNPUAsmPrinter();
 #define LLVM_INITIALIZE_TARGET_Lanai()
 #define LLVM_INITIALIZE_TARGET_LoongArch()
 #define LLVM_INITIALIZE_TARGET_Mips()

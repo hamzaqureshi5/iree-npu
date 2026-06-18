@@ -268,6 +268,10 @@ void buildHALConfigurationPassPipeline(OpPassManager &passManager,
         {bufferSize.value}));
   }
 
+  // Tag matmul dispatches to NPU (device 0) and all others to CPU
+  // (device 1) before variants are materialized per device.
+  passManager.addPass(IREE::HAL::createTagMatmulDispatchAffinityPass());
+
   // Each executable needs a hal.interface to specify how the host and
   // device communicate across the ABI boundary.
   passManager.addPass(IREE::HAL::createMaterializeInterfacesPass());

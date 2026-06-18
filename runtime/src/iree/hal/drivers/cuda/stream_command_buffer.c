@@ -514,7 +514,6 @@ static iree_status_t iree_hal_cuda_stream_command_buffer_dispatch(
   IREE_RETURN_AND_END_ZONE_IF_ERROR(
       z0, iree_hal_cuda_native_executable_lookup_kernel_params(
               executable, export_ordinal, &kernel_params));
-
   IREE_HAL_STREAM_TRACE_ZONE_BEGIN_EXTERNAL(
       command_buffer->tracing_context, &command_buffer->tracing_event_list,
       IREE_HAL_STREAM_TRACING_VERBOSITY_FINE,

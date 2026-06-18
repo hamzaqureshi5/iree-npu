@@ -36,6 +36,10 @@ if(IREE_TARGET_BACKEND_ROCM)
   add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/target/ROCM target/ROCM)
 endif()
 
+if(IREE_TARGET_BACKEND_NPU)
+  add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/target/NPU target/NPU)
+endif()
+
 if(IREE_TARGET_BACKEND_VMVX)
   add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/target/VMVX target/VMVX)
 endif()

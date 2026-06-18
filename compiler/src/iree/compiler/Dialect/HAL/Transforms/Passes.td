@@ -269,6 +269,22 @@ def ResolveTopologyQueriesPass :
 // Executable translation
 //===----------------------------------------------------------------------===//
 
+def TagMatmulDispatchAffinityPass :
+    Pass<"iree-hal-tag-matmul-dispatch-affinity", "mlir::ModuleOp"> {
+  let summary = "Tags matmul dispatches to NPU (device 0), all others to CPU (device 1).";
+  let description = [{
+    Walks stream.async.dispatch ops and sets the affinity attribute so that
+    dispatches whose callee executable contains a linalg.matmul are routed to
+    device 0 (NPU) and all other dispatches are routed to device 1 (CPU).
+    Must run before MaterializeInterfaces.
+  }];
+  let dependentDialects = [
+    "mlir::linalg::LinalgDialect",
+    "IREE::HAL::HALDialect",
+    "IREE::Stream::StreamDialect",
+  ];
+}
+
 def MaterializeInterfacesPass :
     Pass<"iree-hal-materialize-interfaces", "mlir::ModuleOp"> {
   let summary = "Defines hal.executable variants for stream.executable ops.";

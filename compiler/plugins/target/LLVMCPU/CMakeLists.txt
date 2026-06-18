@@ -204,3 +204,12 @@ _add_optional_llvm_target_deps(ARM)
 _add_optional_llvm_target_deps(RISCV)
 _add_optional_llvm_target_deps(WebAssembly)
 _add_optional_llvm_target_deps(X86)
+
+# NPU has no AsmParser; link only what it provides.
+if(TARGET LLVMNPUCodeGen)
+  target_link_libraries(IREELLVMCPUTargetDeps INTERFACE
+    LLVMNPUCodeGen
+    LLVMNPUDesc
+    LLVMNPUInfo
+  )
+endif()

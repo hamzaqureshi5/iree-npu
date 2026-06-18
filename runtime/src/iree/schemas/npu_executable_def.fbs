@@ -1,0 +1,54 @@
+// Copyright 2025 The IREE Authors
+//
+// Licensed under the Apache License v2.0 with LLVM Exceptions.
+// See https://llvm.org/LICENSE.txt for license information.
+// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+
+// =============================================================================
+// NPU Executable FlatBuffer Schema
+// =============================================================================
+//
+// This .fbs file is the SINGLE SOURCE OF TRUTH for the binary format that flows
+// from the compiler backend to the runtime driver.  flatcc compiles it into:
+//   - a BUILDER API (npu_executable_def_builder.h) used by the compiler in
+//     NPUTarget.cpp to WRITE the binary.
+//   - a READER API (npu_executable_def_reader.h) + VERIFIER used by the runtime
+//     in executable.c to READ/validate the binary.
+// The CMake target iree::schemas::npu_executable_def_c_fbs generates both,
+// so the compiler and runtime are guaranteed to agree on the layout.
+//
+// WHY FLATBUFFERS?
+// FlatBuffers can be read in-place without parsing/copying — the runtime gets
+// zero-copy pointers straight into the loaded .vmfb bytes (see executable.c).
+//
+// RELATIONSHIP TO THE ISA:
+// This schema describes the OUTER container only (which entry points exist and
+// where their byte blobs are).  The INNER format of npu_code — the 32-bit NPU
+// instruction stream — is defined in npu_sim.h, not here.  FlatBuffers carries
+// those raw bytes opaquely.
+
+namespace iree.hal.npu;
+
+// File identifier: 4-byte magic stored at the head of the buffer so the
+// runtime can verify it's a NPU v1 executable before parsing.
+file_identifier "NPU1";
+file_extension "npu1";
+
+// One entry point in the executable, containing the NPU instruction stream.
+table EntryPointDef {
+  // Exported function name matching the HAL export symbol.
+  name:string (required);
+
+  // Serialized 32-bit NPU instruction words (little-endian) as defined in
+  // npu_sim.h.  Always terminated by a RET instruction.  The runtime hands
+  // this blob directly to npu_execute() without further parsing.
+  npu_code:[uint8] (required);
+}
+
+// Top-level executable definition for the NPU HAL target.
+table ExecutableDef {
+  // Entry points in canonical hal.executable.export ordinal order.
+  entry_points:[EntryPointDef];
+}
+
+root_type ExecutableDef;

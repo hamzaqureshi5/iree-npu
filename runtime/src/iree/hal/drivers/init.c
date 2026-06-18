@@ -34,6 +34,10 @@
 #include "iree/hal/drivers/null/registration/driver_module.h"
 #endif  // IREE_HAVE_HAL_NULL_DRIVER_MODULE
 
+#if defined(IREE_HAVE_HAL_NPU_DRIVER_MODULE)
+#include "iree/hal/drivers/npu/registration/driver_module.h"
+#endif  // IREE_HAVE_HAL_NPU_DRIVER_MODULE
+
 #if defined(IREE_HAVE_HAL_VULKAN_DRIVER_MODULE)
 #include "iree/hal/drivers/vulkan/registration/driver_module.h"
 #endif  // IREE_HAVE_HAL_VULKAN_DRIVER_MODULE
@@ -87,6 +91,11 @@ iree_hal_register_all_available_drivers(iree_hal_driver_registry_t* registry) {
   IREE_RETURN_AND_END_ZONE_IF_ERROR(
       z0, iree_hal_null_driver_module_register(registry));
 #endif  // IREE_HAVE_HAL_NULL_DRIVER_MODULE
+
+#if defined(IREE_HAVE_HAL_NPU_DRIVER_MODULE)
+  IREE_RETURN_AND_END_ZONE_IF_ERROR(
+      z0, iree_hal_npu_driver_module_register(registry));
+#endif  // IREE_HAVE_HAL_NPU_DRIVER_MODULE
 
 #if defined(IREE_HAVE_HAL_VULKAN_DRIVER_MODULE)
   IREE_RETURN_AND_END_ZONE_IF_ERROR(

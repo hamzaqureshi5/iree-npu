@@ -47,6 +47,7 @@ iree_cc_library(
     "ResolveTopologyQueries.cpp"
     "SerializeExecutables.cpp"
     "StripExecutableContents.cpp"
+    "TagMatmulDispatchAffinity.cpp"
     "SubstituteExecutables.cpp"
     "TranslateExecutables.cpp"
     "VerifyDevices.cpp"
@@ -62,6 +63,7 @@ iree_cc_library(
     MLIRFuncDialect
     MLIRFunctionInterfaces
     MLIRIR
+    MLIRLinalgDialect
     MLIRParser
     MLIRPass
     MLIRSCFDialect

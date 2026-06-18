@@ -169,6 +169,10 @@ macro(iree_llvm_set_bundled_cmake_options)
   # as we need them, so default to none. The user can override this as needed,
   # which is fine.
   set(LLVM_TARGETS_TO_BUILD "" CACHE STRING "")
+  # Experimental (out-of-tree / non-core) targets are passed separately so LLVM
+  # does not reject them as unknown.  We initialize the cache variable here so
+  # list(APPEND ...) below works even if no experimental targets are enabled.
+  set(LLVM_EXPERIMENTAL_TARGETS_TO_BUILD "" CACHE STRING "")
 
   # We enable LLVM projects as needed. The user can override this.
   set(LLVM_ENABLE_PROJECTS "" CACHE STRING "")
@@ -243,6 +247,12 @@ macro(iree_llvm_set_bundled_cmake_options)
   if(IREE_TARGET_BACKEND_ROCM OR IREE_HAL_DRIVER_AMDGPU)
     list(APPEND LLVM_TARGETS_TO_BUILD AMDGPU SPIRV)
     set(IREE_CLANG_TARGET clang)
+  endif()
+  if(IREE_TARGET_BACKEND_NPU OR IREE_HAL_DRIVER_NPU)
+    message(STATUS "  - npu")
+    # NPU is not a core LLVM tier — pass via EXPERIMENTAL to avoid the
+    # tier-check error in third_party/llvm-project/llvm/CMakeLists.txt.
+    list(APPEND LLVM_EXPERIMENTAL_TARGETS_TO_BUILD NPU)
   endif()
   if(IREE_TARGET_BACKEND_VULKAN_SPIRV)
     message(STATUS "  - vulkan-spirv")

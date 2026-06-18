@@ -1,0 +1,2 @@
+iree-compile: Too many positional arguments specified!
+Can specify at most 1 positional arguments: See: /home/Hamza/iree-build/tools/iree-compile --help
